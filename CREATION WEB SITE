@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Développement Web Professionnel | Freelance</title>
+    <meta name="description" content="Services professionnels de création de sites web modernes, rapides et sécurisés.">
+    
+    <!-- Importation des icônes FontAwesome (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Importation de la police Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #0f172a;       /* Bleu foncé prof. */
+            --secondary-blue: #1e293b;     /* Bleu légèrement plus clair */
+            --accent-orange: #f97316;      /* Orange moderne */
+            --accent-orange-hover: #ea580c;
+            --text-light: #f8fafc;
+            --text-dark: #334155;
+            --bg-white: #ffffff;
+            --bg-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+        .logo span { color: var(--accent-orange); }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent-orange); }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e40af 100%);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            padding-top: 60px; /* Offset for fixed header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+        
+        .bg-light { background-color: var(--bg-light); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 { margin-bottom: 1rem; color: var(--primary-blue); }
+
+        /* --- ABOUT SECTION --- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .about-text h3 {
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .about-text p { margin-bottom: 1.5rem; }
+
+        /* --- CONTACT / ORDER SECTION --- */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        #statusMessage {
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #10b981; /* Green */
+            display: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .social-links { margin-top: 1rem; }
+        .social-links a { margin: 0 10px; font-size: 1.2rem; transition: color 0.3s; }
+        .social-links a:hover { color: var(--accent-orange); }
+
+        /* --- ANIMATIONS & RESPONSIVE --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            
+            nav ul {
+                display: none; /* Hidden by default on mobile */
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-blue);
+                padding: 1rem 0;
+                text-align: center;
+            }
+
+            nav ul.active { display: flex; }
+
+            .mobile-menu-btn { display: block; }
+            
+            .about-container { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Dev<span>Web</span>.</div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home" onclick="toggleMenu()">Accueil</a></li>
+                <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+                <li><a href="#about" onclick="toggleMenu()">À propos</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Commander</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Accueil -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Services professionnels de création de sites web</h1>
+            <p>Obtenez votre site moderne, rapide et sécurisé, conçu pour faire grandir votre activité.</p>
+            <a href="#contact" class="btn">Demander un site web</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section bg-light">
+        <h2 class="section-title">Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-code service-icon"></i>
+                <h3>Création de Sites</h3>
+                <p>Développement sur mesure utilisant les dernières technologies (HTML5, CSS3, JS, React).</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-mobile-alt service-icon"></i>
+                <h3>Responsive Design</h3>
+                <p>Des sites qui s'affichent parfaitement sur tous les écrans : mobile, tablette et ordinateur.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-rocket service-icon"></i>
+                <h3>Landing Pages</h3>
+                <p>Pages d'atterrissage optimisées pour la conversion de vos visiteurs en clients.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-briefcase service-icon"></i>
+                <h3>Sites d'Entreprise</h3>
+                <p>Vitrines professionnelles pour renforcer votre image de marque et votre crédibilité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section id="about" class="section">
+        <div class="about-container">
+            <div class="about-text">
+                <h3>À PROPOS DU DÉVELOPPEUR</h3>
+                <h2 style="margin-bottom:1rem; color:var(--primary-blue);">Passionné par la qualité et le professionnalisme</h2>
+                <p>
+                    Je suis un développeur web freelance dédié à fournir des solutions numériques de haute performance. 
+                    Mon approche combine un design moderne avec un code propre et sécurisé.
+                </p>
+                <p>
+                    Que vous soyez une startup ou une entreprise établie, je m'engage à livrer un produit qui dépasse vos attentes, 
+                    avec une communication transparente tout au long du projet.
+                </p>
+                <div style="margin-top: 1rem;">
+                    <i class="fas fa-check-circle" style="color:var(--accent-orange);"></i> Respect des délais<br>
+                    <i class="fas fa-check-circle" style="color:var(--accent-orange);"></i> Code optimisé SEO<br>
+                    <i class="fas fa-check-circle" style="color:var(--accent-orange);"></i> Support réactif
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Commande -->
+    <section id="contact" class="section bg-light">
+        <h2 class="section-title">Demander votre site</h2>
+        <div class="contact-container">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="name">Nom Complet</label>
+                    <input type="text" id="name" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="votre@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type de site</label>
+                    <select id="type" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="Site Vitrine">Site Vitrine</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Landing Page">Landing Page</option>
+                        <option value="Blog">Blog / Portfolio</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget estimé</label>
+                    <input type="text" id="budget" placeholder="Ex: 500$ - 1000$" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Description du projet</label>
+                    <textarea id="message" rows="5" placeholder="Décrivez vos besoins..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn submit-btn">
+                    <i class="fab fa-whatsapp"></i> Envoyer la demande
+                </button>
+                
+                <div id="statusMessage">
+                    <i class="fas fa-check-circle"></i> Redirection vers WhatsApp pour finaliser l'envoi...
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 DevWeb Freelance. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // Gestion du Menu Mobile
+        function toggleMenu() {
+            const navList = document.getElementById('nav-list');
+            navList.classList.toggle('active');
+        }
+
+        // Gestion du Formulaire et WhatsApp
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+
+            // --- CONFIGURATION DU NUMÉRO ---
+            // IMPORTANT : Ajoutez le code pays si nécessaire (ex: "243" pour RDC devant 07...)
+            // Si le numéro 0754723072 est local, WhatsApp a besoin du format international sans le "+"
+            // Exemple : si c'est la RDC, ce serait "243754723072" (sans le 0 initial).
+            // Par défaut, j'utilise le numéro tel quel, mais il est recommandé de mettre le code pays.
+            
+            // Pour être sûr, j'enlève le premier '0' s'il existe et j'ajoute un code pays générique
+            // Si vous connaissez le code pays, remplacez "243" ci-dessous par le bon code (33, 241, etc.)
+            const countryCode = "243"; 
+            let phoneNumber = "0754723072";
+            
+            // Nettoyage du numéro
+            if(phoneNumber.startsWith('0')) {
+                phoneNumber = phoneNumber.substring(1);
+            }
+            const finalNumber = countryCode + phoneNumber; 
+
+            // Récupération des données
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const type = document.getElementById('type').value;
+            const budget = document.getElementById('budget').value;
+            const desc = document.getElementById('message').value;
+
+            // Création du message formaté
+            // %0A correspond à un saut de ligne
+            const whatsappMessage = 
+                `*NOUVELLE DEMANDE DE SITE WEB* 🚀%0A%0A` +
+                `*Nom:* ${name}%0A` +
+                `*Email:* ${email}%0A` +
+                `*Type:* ${type}%0A` +
+                `*Budget:* ${budget}%0A` +
+                `*Description:*%0A${desc}`;
+
+            // Affichage du message de succès
+            const statusMsg = document.getElementById('statusMessage');
+            statusMsg.style.display = 'block';
+
+            // Création du lien WhatsApp API
+            const url = `https://wa.me/${finalNumber}?text=${whatsappMessage}`;
+
+            // Ouverture de WhatsApp dans un nouvel onglet après un court délai
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
